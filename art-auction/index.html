@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Arte - Subastas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="gallery-header">
+        <h1 class="gallery-title">Galería de Arte</h1>
+        <p class="gallery-subtitle">Colección Febrero 2026</p>
+    </header>
+
+    <!-- Slideshow Principal -->
+    <main class="slideshow-container">
+        <button class="nav-btn prev-btn" aria-label="Anterior">&#10094;</button>
+
+        <div class="slideshow-track" id="slideshowTrack">
+            <!-- Las obras se cargan dinámicamente -->
+        </div>
+
+        <button class="nav-btn next-btn" aria-label="Siguiente">&#10095;</button>
+
+        <!-- Indicadores -->
+        <div class="slideshow-indicators" id="indicators"></div>
+    </main>
+
+    <!-- Información de la galería -->
+    <section class="gallery-info">
+        <div class="info-card">
+            <span class="info-number" id="totalObras">0</span>
+            <span class="info-label">Obras este mes</span>
+        </div>
+        <div class="info-card">
+            <span class="info-number" id="obrasPujadas">0</span>
+            <span class="info-label">Con pujas activas</span>
+        </div>
+        <div class="info-card">
+            <span class="info-number" id="diasRestantes">15</span>
+            <span class="info-label">Días restantes</span>
+        </div>
+    </section>
+
+    <!-- Modal de Detalle -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+
+            <div class="modal-body">
+                <!-- Imagen de la obra -->
+                <div class="modal-image-container">
+                    <img src="" alt="" id="modalImage" class="modal-image">
+                </div>
+
+                <!-- Información y acciones -->
+                <div class="modal-info">
+                    <h2 class="obra-title" id="modalTitle">Título de la Obra</h2>
+                    <p class="obra-description" id="modalDescription">Descripción de la obra...</p>
+
+                    <div class="obra-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Técnica</span>
+                            <span class="detail-value" id="modalTecnica">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Dimensiones</span>
+                            <span class="detail-value" id="modalDimensiones">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Año</span>
+                            <span class="detail-value" id="modalYear">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Sistema de Subastas -->
+                    <div class="auction-section">
+                        <h3 class="section-title">Subasta</h3>
+
+                        <div class="auction-options">
+                            <!-- Opción Exclusiva -->
+                            <div class="auction-option exclusive">
+                                <div class="option-header">
+                                    <span class="option-badge">Exclusiva</span>
+                                    <span class="option-price">Puja actual: <strong id="pujaExclusiva">$0</strong></span>
+                                </div>
+                                <p class="option-description">Adquieres la obra original impresa + derechos exclusivos. La obra se retira de la galería.</p>
+                                <div class="bid-input-group">
+                                    <span class="currency">$</span>
+                                    <input type="number" class="bid-input" id="bidExclusiva" placeholder="Tu oferta">
+                                    <button class="bid-btn" data-type="exclusive">Pujar</button>
+                                </div>
+                                <p class="min-bid">Mínimo: $<span id="minExclusiva">0</span> (costo impresión + envío)</p>
+                            </div>
+
+                            <!-- Opción Coleccionista -->
+                            <div class="auction-option collector">
+                                <div class="option-header">
+                                    <span class="option-badge">Coleccionista</span>
+                                    <span class="option-price">Puja actual: <strong id="pujaColeccionista">$0</strong></span>
+                                </div>
+                                <p class="option-description">Recibes una impresión de alta calidad firmada y numerada (edición limitada de 10).</p>
+                                <div class="bid-input-group">
+                                    <span class="currency">$</span>
+                                    <input type="number" class="bid-input" id="bidColeccionista" placeholder="Tu oferta">
+                                    <button class="bid-btn" data-type="collector">Pujar</button>
+                                </div>
+                                <p class="min-bid">Mínimo: $<span id="minColeccionista">0</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección de Comentarios -->
+                    <div class="comments-section">
+                        <h3 class="section-title">Comentarios <span class="comment-count" id="commentCount">(0)</span></h3>
+
+                        <div class="comments-list" id="commentsList">
+                            <!-- Comentarios se cargan dinámicamente -->
+                        </div>
+
+                        <form class="comment-form" id="commentForm">
+                            <input type="text" class="comment-name" id="commenterName" placeholder="Tu nombre" required>
+                            <textarea class="comment-text" id="commentText" placeholder="Escribe tu comentario sobre esta obra..." required></textarea>
+                            <button type="submit" class="comment-submit">Enviar comentario</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificaciones -->
+    <div class="toast" id="toast"></div>
+
+    <script src="obras.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
